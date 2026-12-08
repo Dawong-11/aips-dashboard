@@ -379,6 +379,26 @@ tbody tr:hover{background:#fbf7ee}
 .th-filter-select{appearance:none;-webkit-appearance:none;border:0;border-radius:4px;background:#f2eee4;color:var(--muted);font-family:inherit;font-size:8.5px;font-weight:600;padding:2px 14px 2px 5px;margin-left:6px;cursor:pointer;vertical-align:1px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='5'><path d='M0 0l4 4 4-4' stroke='%237b857e' stroke-width='1' fill='none'/></svg>");background-repeat:no-repeat;background-position:right 4px center}
 .th-filter-select:focus{outline:none;box-shadow:0 0 0 1px var(--green-3)}
 
+/* 顶部月份/截止区域：横向摊开（沿用原墨绿浅黄配色） */
+.top-right{gap:26px;align-items:center;margin-right:14px}
+.field{flex-direction:row;align-items:center;gap:8px}
+.field label{white-space:nowrap}
+.cutoff{display:flex;align-items:center;gap:7px;text-align:left;padding-bottom:0;white-space:nowrap}
+.cutoff b{display:inline;margin:0}
+.cutoff .demo-badge{margin-left:2px}
+@media (max-width:1360px){
+  .top-right{gap:14px;margin-right:0}
+  .field{gap:5px}
+}
+
+/* 顶部右侧再向左让出空间，并拉开两组信息 */
+.top-right{gap:32px;margin-right:40px}
+.field{gap:10px}
+.cutoff{gap:8px}
+@media (max-width:1360px){
+  .top-right{gap:16px;margin-right:0}
+}
+
 </style>
 </head>
 <body>

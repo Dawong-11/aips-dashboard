@@ -896,6 +896,81 @@ html,body{height:auto!important;overflow-y:auto!important;overflow-x:hidden!impo
 .narrative p,#narrativeDetail p{line-height:1.7!important;margin:0 0 6px!important}
 .narrative .level-analysis,#narrativeDetail .level-analysis{margin:6px 0 6px 10px!important;padding-left:8px!important}
 
+/* 增量前二类目：整行、两张 KPI 卡 */
+#view-overview.active{grid-template-areas:"kpi kpi kpi kpi" "trend trend stage stage" "tree tree stagetable stagetable" "growth growth growth growth" "movers movers movers movers" "con con con con"}
+.growth-section{grid-area:growth;display:block;margin-top:3px}
+.growth-head{display:flex;align-items:center;gap:8px;margin:0 0 3px}
+.growth-head .card-title{font-size:12px}
+.growth-head .card-title span{font-size:9px;color:var(--faint);font-weight:400;margin-left:4px}
+.growth-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.growth-kpi{min-height:92px;padding:10px 16px}
+.growth-kpi .kpi-value{font-size:30px;margin:5px 0 3px}
+.growth-kpi .kpi-label{font-size:10px}
+.growth-kpi .kpi-foot{gap:8px}
+@media (max-width:1439px){
+  #view-overview.active{grid-template-areas:"kpi kpi kpi" "trend trend stage" "tree tree stagetable" "growth growth growth" "movers movers movers" "con con con"}
+}
+@media (max-width:1199px){
+  #view-overview.active{grid-template-areas:"kpi kpi" "trend stage" "tree stagetable" "growth growth" "movers movers" "con con"}
+  .growth-cards{grid-template-columns:1fr}
+}
+@media (max-width:899px){
+  #view-overview.active{grid-template-areas:"kpi" "trend" "stage" "tree" "stagetable" "growth" "movers" "con"}
+}
+
+/* 增量前二类目：两行表格，AIPS 层级拆列 */
+.growth-section{grid-area:growth;display:block;margin-top:3px}
+.growth-head{display:flex;align-items:center;gap:8px;margin:0 0 3px}
+.growth-head .card-title{font-size:12px}
+.growth-head .card-title span{font-size:9px;color:var(--faint);font-weight:400;margin-left:4px}
+.growth-table{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.growth-table table{width:100%}
+.growth-table th{height:34px;font-size:8.5px;text-align:right;padding:0 10px;background:#fff;border-bottom:1px solid var(--line)}
+.growth-table th.growth-name,.growth-table td.growth-name{text-align:left;width:180px}
+.growth-table td{height:42px;font-size:9.5px;text-align:right;padding:0 10px;border-bottom:1px solid var(--line-2)}
+.growth-table tr:last-child td{border-bottom:0}
+.growth-table td b{font-weight:700;color:var(--ink)}
+.growth-table .tag{margin-left:4px}
+@media (max-width:1199px){.growth-table{overflow:auto}.growth-table table{min-width:820px}}
+
+/* 增量前二类目：与 KPI 卡一致的横向大数字样式 */
+.growth-rows{display:grid;gap:3px;grid-template-columns:1fr}
+.growth-row-card{display:grid;grid-template-columns:180px 220px repeat(5,minmax(0,1fr));gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 18px}
+.growth-rank{font-size:8px;color:var(--faint);letter-spacing:.3px}
+.growth-name{font-size:13px;color:var(--ink);margin-top:2px}
+.growth-name .tag{margin-left:3px}
+.growth-total .kpi-label{font-size:9px}
+.growth-total-value{font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-.8px;color:var(--ink);margin:3px 0 3px}
+.growth-total-value small{font-size:9px;color:var(--muted);font-weight:400;margin-left:2px}
+.growth-total .kpi-foot{display:flex;gap:8px;align-items:center}
+.growth-total .delta{font-size:9px}
+.growth-stage{border-left:1px solid var(--line);padding-left:18px;min-width:0}
+.growth-stage-label{font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.growth-stage-value{font-size:16px;font-weight:600;color:var(--ink);margin-top:5px;font-variant-numeric:tabular-nums}
+.growth-stage-value small{font-size:8px;color:var(--muted);font-weight:400;margin-left:1px}
+@media (max-width:1439px){.growth-row-card{grid-template-columns:150px 190px repeat(5,minmax(0,1fr));gap:10px;padding:10px 14px}.growth-stage{padding-left:10px}}
+@media (max-width:1199px){.growth-row-card{grid-template-columns:150px 190px repeat(3,minmax(0,1fr));row-gap:12px}.growth-row-card .growth-stage:nth-child(n+5){grid-column:span 1}}
+
+/* 增量前二类目：完全复用 KPI 卡片，一行一个类目 */
+.growth-rows{display:grid;gap:8px}
+.growth-row{display:block}
+.growth-row-head{font-size:11px;font-weight:600;color:var(--ink);margin:0 0 4px 2px}
+.growth-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.growth-grid .kpi{min-height:92px;height:auto}
+.growth-grid .kpi-value{font-size:24px}
+@media (max-width:1199px){.growth-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:899px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 增量前二类目：放宽两行之间与卡片内部间距 */
+.growth-section{margin-top:12px}
+.growth-rows{gap:20px}
+.growth-row-head{margin:0 0 8px 2px;font-size:11px;color:var(--muted)}
+.growth-grid{gap:5px}
+.growth-grid .kpi{min-height:104px;padding:11px 14px}
+.growth-grid .kpi-label{font-size:9px}
+.growth-grid .kpi-value{font-size:26px}
+.growth-grid .kpi-foot{margin-top:4px;gap:7px}
+
 </style>
 </head>
 <body>
@@ -980,6 +1055,13 @@ html,body{height:auto!important;overflow-y:auto!important;overflow-x:hidden!impo
         </div>
         <div class="table-wrap" id="stageTable"></div>
       </div>
+    </div>
+
+    <div class="growth-section">
+      <div class="growth-head">
+        <h3 class="card-title">增量前二类目 <span>按 AIPS 总数增量</span></h3>
+      </div>
+      <div class="growth-rows" id="growthRows"></div>
     </div>
 
     <div class="row row-full bottom-row">
@@ -1736,7 +1818,7 @@ window.AIPS_DATA = {
     const get = key => months.map(m => DATA.values[m.key]?.brand[key] ?? 0);
     const total = get("total"), a = get("a"), i = get("i"), ti = get("ti");
     const { svg, W, H } = chartBox(el);
-    const pad = { l: 46, r: 18, t: 24, b: 30 };
+    const pad = { l: 46, r: 18, t: 26, b: 42 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
     const allVals = total.concat(a, i, ti).filter(Boolean);
@@ -1789,6 +1871,18 @@ window.AIPS_DATA = {
           fill: totalLast ? "#2962ff" : s.color,
           stroke: "#fffdf8", "stroke-width": last ? 2 : 1.2,
         }));
+        let dy;
+        if (s.key === "total") dy = p[1] < pad.t + 20 ? 14 : -9;
+        else if (s.key === "a") dy = 14;
+        else if (s.key === "i") dy = (p[1] + 13 > H - pad.b + 4) ? -8 : 13;
+        else dy = -8;
+        const anchor = idx === 0 ? "start" : (idx === pts.length - 1 ? "end" : "middle");
+        const lx = p[0] + (idx === 0 ? 6 : (idx === pts.length - 1 ? -6 : 0));
+        svg.appendChild(svgEl("text", {
+          x: lx, y: p[1] + dy, "text-anchor": anchor,
+          fill: s.color, "font-size": 8, "font-weight": 700,
+          stroke: "#fff", "stroke-width": 3, "paint-order": "stroke",
+        }, `${fmtWan(s.vals[idx])}万`));
       });
     });
 
@@ -1796,11 +1890,11 @@ window.AIPS_DATA = {
     const legend = $("#trendLegend");
     if (legend) {
       legend.innerHTML = [
-        { name: "总数", color: "var(--green-2)", v: total[latest] },
-        { name: "A", color: "#2962ff", v: a[latest] },
-        { name: "I", color: "#089981", v: i[latest] },
-        { name: "TI", color: "#f0a020", v: ti[latest] },
-      ].map(s => `<span class="legend-item"><i style="background:${s.color}"></i>${s.name} <b>${fmtWan(s.v)}</b></span>`).join("");
+        { name: "总数", color: "var(--green-2)" },
+        { name: "A", color: "#2962ff" },
+        { name: "I", color: "#089981" },
+        { name: "TI", color: "#f0a020" },
+      ].map(s => `<span class="legend-item"><i style="background:${s.color}"></i>${s.name}</span>`).join("");
     }
     months.forEach((m, idx) => {
       const cx = x(idx);
@@ -1822,7 +1916,7 @@ window.AIPS_DATA = {
       }).join("<br>");
       bindTip(band, `<b>${m.label}</b><br>${rows}`);
       svg.appendChild(band);
-      const xa = i === 0 ? "start" : i === months.length - 1 ? "end" : "middle";
+      const xa = idx === 0 ? "start" : idx === months.length - 1 ? "end" : "middle";
       svg.appendChild(svgEl("text", {
         x: cx, y: H - 10, "text-anchor": xa, fill: "#787b86", "font-size": 8,
       }, m.short));
@@ -2067,6 +2161,38 @@ window.AIPS_DATA = {
     }));
   }
 
+  /* top two growth categories: exact KPI card component, one row per category */
+  function renderGrowth() {
+    const rows = TERMINALS.map(id => {
+      const n = NODE[id];
+      return {
+        id, name: n.name.replace("类目", ""), level: n.level,
+        value: cur()[id]?.total ?? 0,
+        delta: deltaOf(id, "total") ?? 0,
+        pct: pctOf(id, "total"),
+      };
+    }).filter(x => x.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 2);
+
+    const card = (label, value, delta, pct, accent) => `
+      <div class="kpi" style="--accent:${accent}">
+        <div class="kpi-label">${label}</div>
+        <div class="kpi-value">${fmtWan(value)}<small>万</small></div>
+        <div class="kpi-foot">
+          <span class="delta ${cls(delta)}">${arrow(delta)} ${fmtSignedWan(delta)} 万</span>
+          <span class="delta ${cls(pct)}">${pct === null ? "—" : fmtPct(pct)}</span>
+        </div>
+      </div>`;
+
+    $("#growthRows").innerHTML = rows.map((x, i) => `
+      <div class="growth-row">
+        <div class="growth-row-head">增量 Top${i + 1} · ${x.name} <span class="tag l${x.level}">L${x.level}</span></div>
+        <div class="growth-grid">
+          ${card("AIPS 总数", x.value, x.delta, x.pct, "var(--coral)")}
+          ${STAGES.map(s => card(s.name, cur()[x.id]?.[s.key] ?? 0, deltaOf(x.id, s.key) ?? 0, pctOf(x.id, s.key), s.color)).join("")}
+        </div>
+      </div>`).join("");
+  }
+
   /* mover table */
   function getRemarkPassword() {
     try { return localStorage.getItem("aips-remark-pwd") || ""; } catch { return state.remarkPassword || ""; }
@@ -2118,14 +2244,7 @@ window.AIPS_DATA = {
         </colgroup>
         <thead><tr>
           <th>#</th><th class="mover-node-head">节点
-            <select id="nodeLevelFilter" class="th-filter-select" title="按类目等级筛选">
-              <option value="all">全部</option>
-              <option value="0">L0</option>
-              <option value="1">L1</option>
-              <option value="2">L2</option>
-              <option value="3">L3</option>
-              <option value="4">L4</option>
-            </select></th>
+            <button id="nodeLevelFilter" class="th-filter" type="button" title="按类目等级筛选">${state.moverLevel === "all" ? "全部" : "L" + state.moverLevel}</button></th>
           <th>环比变化</th><th>环比%</th>
           <th class="stage-start"><b>A</b><span>变化</span></th>
           <th><b>I</b><span>变化</span></th>
@@ -2545,6 +2664,7 @@ window.AIPS_DATA = {
     drawStageBars();
     renderAttrBars();
     renderStageTable();
+    renderGrowth();
     renderMoverTable();
     renderNarrative();
     const n = visibleMonths().length;
@@ -2606,6 +2726,8 @@ window.AIPS_DATA = {
       const b = e.target.closest("[data-level]");
       if (!b) return;
       state.moverLevel = b.dataset.level;
+      const btn = $("#nodeLevelFilter");
+      if (btn) btn.textContent = state.moverLevel === "all" ? "全部" : "L" + state.moverLevel;
       closeMenus();
       renderMoverTable();
     });
